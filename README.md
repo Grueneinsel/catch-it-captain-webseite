@@ -1,13 +1,11 @@
 # Catch It, Captain! – Webseite
 
 Platzhalter für **[captain.multifredding.de](https://captain.multifredding.de)**, die Webseite zum
-Kartenwurfspiel *Catch It, Captain!* von Frederik Konopka. Bald gibt es hier den Schnellstart als
-Story, die Spielregel und die ganze Crew.
+Kartenwurfspiel *Catch It, Captain!* von Frederik Konopka. Bald gibt es hier mehr.
 
-Die Seite ist statisch und wird über GitHub Pages veröffentlicht (Branch `main`, Ordner `/`,
-eigene Domain in `CNAME`). Sie wird nicht hier bearbeitet: Alle Dateien außer dieser README
-erzeugt der Generator des Spiels (`make_seite.py --platzhalter`) aus Vorlagen, die zusammen mit den
-Kartengrafiken in einem privaten Repository liegen.
+Die Seite ist statisch. Jeder Push auf `main` wird per GitHub Actions auf GitHub Pages
+veröffentlicht (`.github/workflows/deploy.yml`, eigene Domain in `CNAME`). Sie wird nicht hier bearbeitet: Alle Dateien außer dieser README
+werden erzeugt.
 
 | Datei | Inhalt |
 |---|---|
