@@ -1,0 +1,209 @@
+:root{--nacht-0:#05050e;--nacht-1:#0c0b1c;--nacht-2:#13132a;--nacht-3:#1d1e3a;--nacht-4:#2a2d4d;--nacht-5:#3a3f63;--metall-0:#1a182a;--metall-1:#494b5f;--metall-2:#717787;--metall-3:#99a2ae;--metall-4:#c3ccd3;--metall-5:#f1efe6;--bernstein-0:#602c1c;--bernstein-1:#b05a02;--bernstein-2:#e69301;--bernstein-3:#ffc84e;--bernstein-4:#fff3b8;--eis-0:#042e3b;--eis-1:#006071;--eis-2:#099eab;--eis-3:#68d5d8;--eis-4:#c9faf6;--rot-0:#420619;--rot-1:#7c001f;--rot-2:#b00c15;--rot-3:#d64417;--rot-4:#eda063;--gruen-0:#003f3c;--gruen-1:#1a9951;--gruen-2:#75cb42;--gruen-3:#b0e562;--gruen-4:#ecf7a9;--blau-0:#191648;--blau-1:#2d3f9a;--blau-2:#3a67d0;--blau-3:#4e99e8;--blau-4:#a3d5f7;--violett-0:#1a0e2d;--violett-1:#341b55;--violett-2:#552d7c;--violett-3:#8247a3;--violett-4:#bc74ba;--violett-5:#f4b6d2;--magenta-0:#260921;--magenta-1:#4b0f36;--magenta-2:#761c48;--magenta-3:#a93755;--magenta-4:#d67161;--magenta-5:#f2bf96;--staub-0:#22100f;--staub-1:#3f231c;--staub-2:#603a29;--staub-3:#865b39;--staub-4:#af8b5e;--staub-5:#d8c9a6;--weiss:#ffffff;}
+@font-face{font-family:"Spaceman Pixel";font-weight:400;font-display:block;src:url(schrift/pixel.woff) format("woff")}
+@font-face{font-family:"Spaceman Pixel";font-weight:700;font-display:block;src:url(schrift/pixel-fett.woff) format("woff")}
+/*
+Webseite captain.multifredding.de - Gestaltung. skripte/make_seite.py setzt davor die Farben
+(--nacht-0 ... --weiss aus palette.py) und die Pixelschrift (schrift/*.woff) und legt die Datei
+als stil.css neben die Seiten, im Entwurf wie im Platzhalter. Hier stehen nur die Rollen der Farben.
+
+Pixeloptik wie in der Story und im Heft: Schrift ist die Pixelschrift (1 em = 10 Schriftpixel),
+Schriftgroessen sind Vielfache von 10 px, damit die Pixel scharf bleiben. Laengere Texte
+(Impressum, Datenschutz) stehen in glatter Schrift, damit sie gut lesbar sind. Knoepfe und
+Bildschirme haben Pixelrahmen mit ausgesparten Ecken, Ueberschriften sind Balken wie die
+Kapitel im Heft. Der Himmel dahinter entsteht live (himmel.js).
+*/
+
+:root {
+  --grund: var(--nacht-0);
+  --flaeche: color-mix(in srgb, var(--nacht-1) 88%, transparent);
+  --rand: var(--nacht-4);
+  --text: var(--metall-4);
+  --stark: var(--weiss);
+  --leise: var(--metall-3);
+  --akzent: var(--bernstein-3);
+  --tinte: var(--nacht-1);
+  --verweis: var(--eis-3);
+  --fokus: var(--eis-3);
+  --status: var(--eis-3);
+  --pixel: "Spaceman Pixel", system-ui, sans-serif;
+  --glatt: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--grund);
+  font-size: 20px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  font-family: var(--pixel);
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: none;
+}
+
+main { flex: 1; width: min(100% - 32px, 960px); margin: 0 auto; padding: 40px 0 24px; }
+
+a { color: var(--verweis); text-underline-offset: 4px; }
+a:hover { color: var(--stark); }
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 5px; }
+strong { color: var(--stark); font-weight: 700; }
+p, ol, ul { margin: 0 0 20px; }
+
+.nur-vorlesen {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.vorrat { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---- Himmel: zeichnet himmel.js live ---------------------------------------------------------- */
+
+.himmel { position: fixed; inset: 0; z-index: -1; background: var(--nacht-0); }
+.himmel canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+
+/* ---- Pixelbilder: in Motivpixeln gespeichert, pixelgenau vergroessert ------------------------- */
+
+.pixelbild { image-rendering: pixelated; max-width: 100%; height: auto; display: block; }
+.glatt { max-width: 100%; height: auto; display: block; }  /* verkleinert, aus der grossen Datei */
+
+/* ---- Pixelschrift als Schriftzug (make_web.pixel_word) ---------------------------------------- */
+
+.pixel { display: block; height: calc(var(--h) * 10); width: calc(var(--h) * var(--w)); fill: currentColor; shape-rendering: crispEdges; overflow: visible; }
+.wort { display: inline-flex; align-items: flex-end; }
+.wort .buchstabe { margin-right: var(--h); }
+.wort .luecke { width: calc(var(--h) * 3); }
+
+/* Schriftzug wie auf dem Titel des Hefts: helle Buchstaben, die unteren beiden Pixelreihen dunkler,
+   Kontur und Schlagschatten in --nacht-1, darunter eine Linie in der Akzentfarbe.
+   --o = ein Kartenpixel bei einem Viertel Schriftpixel. */
+.titel { text-align: center; color: var(--weiss); margin-bottom: 32px; }
+.titel h1 { margin: 0; display: grid; justify-items: center; }
+.schriftzug, .schriftzug-linie { --h: min(10px, calc((100vw - 40px) / var(--u))); --o: calc(var(--h) / 4); }
+.schriftzug {
+  color: var(--metall-5);
+  filter: drop-shadow(var(--o) 0 0 var(--nacht-1)) drop-shadow(calc(var(--o) * -1) 0 0 var(--nacht-1))
+          drop-shadow(0 var(--o) 0 var(--nacht-1)) drop-shadow(0 calc(var(--o) * -1) 0 var(--nacht-1))
+          drop-shadow(var(--o) calc(var(--o) * 2) 0 var(--nacht-1));
+}
+.schriftzug .schatten { fill: var(--metall-3); }
+.schriftzug .buchstabe { animation: herein 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) both; animation-delay: calc(var(--k) * 55ms); }
+@keyframes herein { from { opacity: 0; transform: translateY(-140%); } to { opacity: 1; transform: none; } }
+.schriftzug-linie {
+  display: block; width: calc(var(--h) * (var(--u) - 1)); height: var(--o); margin-top: calc(var(--h) * -1);
+  background: var(--akzent); box-shadow: 0 0 0 var(--o) var(--nacht-1);
+  transform-origin: left; animation: linie 0.6s ease-out 0.9s both;
+}
+@keyframes linie { from { transform: scaleX(0); } to { transform: none; } }
+.titel-zusatz {  /* "Kommt bald": halb so gross wie der Schriftzug */
+  --h: min(5px, calc((100vw - 40px) / var(--u))); --o: calc(var(--h) / 2);
+  color: var(--akzent); margin-top: calc(var(--h) * 2);
+  filter: drop-shadow(var(--o) 0 0 var(--nacht-1)) drop-shadow(calc(var(--o) * -1) 0 0 var(--nacht-1))
+          drop-shadow(0 var(--o) 0 var(--nacht-1)) drop-shadow(0 calc(var(--o) * -1) 0 var(--nacht-1));
+  animation: blinken 1.2s steps(1) 1.2s 3 both;
+}
+@keyframes blinken { 0% { opacity: 1; } 50% { opacity: 0.25; } }
+
+.crew { margin: 28px auto 8px; width: min(100%, 576px); }
+.crew img { width: 100%; animation: schweben 6s ease-in-out infinite; }
+@keyframes schweben { 50% { transform: translateY(-6px); } }
+.klappe { color: var(--stark); max-width: 34em; margin: 16px auto 12px; }
+.schirm .klappe { max-width: none; margin: 0 0 20px; }
+.fakten { color: var(--akzent); margin: 0; }
+
+/* ---- Knoepfe: Pixelrahmen mit ausgesparten Ecken ---------------------------------------------- */
+
+.knopf {
+  --linie: var(--rand);
+  min-height: 44px; margin: 3px; padding: 0 16px 3px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--flaeche); color: var(--stark); text-decoration: none; font-size: 20px; line-height: 1;
+  box-shadow: 0 -3px 0 var(--linie), 0 3px 0 var(--linie), -3px 0 0 var(--linie), 3px 0 0 var(--linie),
+              inset 0 -3px 0 color-mix(in srgb, var(--nacht-0) 55%, transparent);
+}
+.knopf:hover { --linie: var(--akzent); color: var(--stark); }
+.knopf:active { transform: translateY(2px); }
+.knopf.haupt { --linie: var(--bernstein-1); background: var(--akzent); color: var(--tinte); min-height: 56px; padding: 0 22px 3px; }
+.knopf.haupt:hover { --linie: var(--weiss); color: var(--tinte); }
+.zeichen { flex: none; width: calc(var(--zw) * 3px); height: calc(var(--zh) * 3px); fill: currentColor; shape-rendering: crispEdges; }
+
+/* ---- Bordbildschirme: Kopfzeile mit Statuslichtern, Zeilenmuster ------------------------------ */
+
+.schirm {
+  margin: 3px 3px 24px;
+  background: var(--flaeche);
+  background-image: repeating-linear-gradient(transparent 0 3px, color-mix(in srgb, var(--nacht-0) 35%, transparent) 3px 4px);
+  box-shadow: 0 -3px 0 var(--rand), 0 3px 0 var(--rand), -3px 0 0 var(--rand), 3px 0 0 var(--rand);
+}
+.schirm-kopf {
+  display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 14px 4px;
+  background: var(--nacht-2); border-bottom: 3px solid var(--rand);
+  color: var(--akzent); font-size: 20px; font-weight: 700; line-height: 1.2; text-transform: uppercase;
+}
+.schirm-kopf::before {  /* zwei Statuslichter wie auf den Bildschirmen im Heft */
+  content: ""; flex: none; width: 15px; height: 6px;
+  background: linear-gradient(90deg, var(--status) 0 6px, transparent 6px 9px, var(--status) 9px);
+}
+.schirm-inhalt { padding: 18px 20px 2px; }
+.schirm-inhalt > :last-child { margin-bottom: 18px; }
+.mit-bild { display: flex; gap: 24px; align-items: center; }
+.mit-bild > img { flex: none; }
+@media (max-width: 600px) {
+  .mit-bild { flex-direction: column; align-items: stretch; text-align: center; }
+  .mit-bild > img { align-self: center; }
+}
+
+/* ---- Abschnitte: Ueberschrift als Balken wie die Kapitel im Heft ------------------------------ */
+
+.balken {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin: 48px 3px 20px; padding: 6px 12px 3px;
+  background: var(--akzent); color: var(--tinte);
+  font-size: 30px; font-weight: 400; line-height: 1.1; text-transform: uppercase;
+}
+.balken::after { content: "···"; font-size: 20px; }
+h3 { margin: 0 0 8px; color: var(--akzent); font-size: 20px; font-weight: 700; line-height: 1.2; }
+
+.schritte { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 18px; }
+.schritte .schirm { padding: 16px 18px 0; display: flex; flex-direction: column; }
+.schritte .bildplatz { height: 180px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; }
+
+.material { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px 16px; text-align: center; }
+.material img { margin: 0 auto 10px; }
+.material span { display: block; color: var(--leise); }
+.material strong { display: block; }
+
+.piloten { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 432px; margin: 0 auto 20px; }
+@media (min-width: 760px) { .piloten { grid-template-columns: repeat(9, 1fr); max-width: none; } }
+.piloten img { width: 100%; transition: transform 0.2s steps(3); }
+.piloten img:hover { transform: translateY(-6px) rotate(-3deg); }
+
+/* ---- Kopfzeile der Unterseiten und Fusszeile --------------------------------------------------- */
+
+.kopfzeile { width: min(100% - 32px, 960px); margin: 0 auto; padding: 20px 0 0; text-align: center; }
+.kopfzeile a { display: inline-grid; justify-items: center; color: var(--weiss); }
+.kopfzeile .schriftzug { --h: 3px; --o: 1px; }
+
+.fuss { padding: 24px 16px max(28px, env(safe-area-inset-bottom)); text-align: center; color: var(--leise); }
+.fuss p { margin: 0 0 6px; }
+
+/* ---- Laengere Texte (Impressum, Datenschutz): glatte Schrift ---------------------------------- */
+
+.text {  /* auf dunkler Flaeche, damit die Sterne nicht durch den Text funkeln */
+  max-width: 800px; margin: 0 auto 24px; padding: 4px 20px 16px;
+  background: color-mix(in srgb, var(--nacht-0) 88%, transparent);
+  box-shadow: 0 -3px 0 var(--rand), 0 3px 0 var(--rand), -3px 0 0 var(--rand), 3px 0 0 var(--rand);
+}
+.text .balken { margin: 20px 0 16px; }
+.text h2 { margin: 32px 0 8px; color: var(--akzent); font-size: 20px; font-weight: 700; line-height: 1.2; }
+.text p, .text li { font-family: var(--glatt); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: auto; }
+.text p { margin: 0 0 12px; }
+.text ul { padding-left: 1.4em; margin: 0 0 12px; }
+.text .schirm { padding: 18px 20px 6px; margin-bottom: 8px; }
